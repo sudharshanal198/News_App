@@ -24,6 +24,15 @@ function Profile() {
     alert('Profile saved');
   };
 
+  const onAvatarChange = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const fd = new FormData();
+    fd.append('avatar', file);
+    await api.post('/users/avatar', fd, { headers: { 'Content-Type': 'multipart/form-data' } });
+    alert('Avatar uploaded');
+  };
+
   return (
     <div className={`max-w-3xl mx-auto px-4 py-8 ${darkMode ? 'dark' : ''}`}>
       <div className="bg-white rounded-xl shadow-card p-6">
@@ -56,6 +65,10 @@ function Profile() {
           <div>
             <label className="block text-sm font-medium mb-1">Profile Picture URL</label>
             <input className="w-full border rounded-lg px-3 py-2" value={form.avatarUrl} onChange={(e)=>setForm({...form, avatarUrl: e.target.value})} />
+            <div className="mt-2">
+              <label className="block text-sm font-medium mb-1">Or upload a file</label>
+              <input type="file" accept="image/*" onChange={onAvatarChange} />
+            </div>
           </div>
           <div className="flex justify-end">
             <button onClick={save} className="px-4 py-2 rounded-lg bg-secondary text-white">Save Changes</button>
